@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Commander</title>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+function payOnDelivery() {
+  let name = document.getElementById("name").value;
+  let address = document.getElementById("address").value;
+  let order = document.getElementById("order").value;
+
+  let message = encodeURIComponent("Commande à la livraison%0A" + name + "%0A" + address + "%0A" + order);
+  window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+}
+</script>
+</head>
+<body>
+
+<nav>
+<a href="index.html">Accueil</a>
+<a href="menu.html">Menu</a>
+<a href="order.html">Commander</a>
+<a href="reserve.html">Réserver</a>
+</nav>
+
+<h1>Commander</h1>
+<div class="container">
+<input id="name" placeholder="Nom">
+<input id="address" placeholder="Adresse">
+<textarea id="order" placeholder="Votre commande"></textarea>
+<button onclick="payOnDelivery()">Envoyer sur WhatsApp</button>
+</div>
+
+<a class="whatsapp" href="#" onclick="window.location.href='https://wa.me/' + WHATSAPP_NUMBER">💬</a>
+</body>
+</html>
